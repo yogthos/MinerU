@@ -1294,7 +1294,7 @@ class AsyncTaskManager:
             raise
         except Exception as exc:
             task.status = TASK_FAILED
-            task.error = str(exc)
+            task.error = str(exc) or f"{type(exc).__name__} (no detail)"
             task.completed_at = utc_now_iso()
             self._signal_task_event(task_id)
             logger.exception(f"Async task failed: {task_id}")

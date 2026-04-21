@@ -744,7 +744,7 @@ async def execute_planned_tasks(
                     TaskFailure(
                         task_index=planned_task.index,
                         document_stems=tuple(doc.stem for doc in planned_task.documents),
-                        message=str(exc),
+                        message=str(exc) or f"{type(exc).__name__} (no detail)",
                     )
                 )
             finally:
